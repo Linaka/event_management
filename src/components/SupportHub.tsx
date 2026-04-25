@@ -34,7 +34,7 @@ export function SupportHub({
         role="tablist"
         aria-label="Support views"
       >
-        <div className="grid grid-cols-2 gap-2.5 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2.5 md:grid-cols-2">
           {(Object.keys(labels) as SupportView[]).map((view) => (
             <button
               key={view}
@@ -43,7 +43,7 @@ export function SupportHub({
               aria-selected={activeView === view}
               className={cn(
                 "flex items-center justify-between rounded-[22px] px-4 py-3 text-left text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-4",
-                "focus-visible:ring-ember/35 focus-visible:ring-offset-2 focus-visible:ring-offset-shell dark:focus-visible:ring-amber-300/25 dark:focus-visible:ring-offset-[#080808]",
+                "focus-visible:ring-ember/35 border focus-visible:ring-offset-2 focus-visible:ring-offset-shell dark:focus-visible:ring-amber-300/25 dark:focus-visible:ring-offset-[#080808]",
                 activeView === view
                   ? "bg-ember/12 text-ink shadow-float"
                   : "bg-transparent text-stone hover:bg-white/70"

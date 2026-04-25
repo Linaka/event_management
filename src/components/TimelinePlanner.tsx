@@ -170,7 +170,7 @@ export function TimelinePlanner({
                   </p>
                 </div>
               </button>
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex items-center gap-2">
                 <label className="field-label min-w-[118px]">
                   <span className="text-xs uppercase tracking-[0.18em] text-stone">
                     Start
