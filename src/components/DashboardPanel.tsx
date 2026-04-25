@@ -4,7 +4,7 @@ import type {
   AlertItem,
   EventOverview,
   EventTemplate,
-  ProgressSnapshot
+  ProgressSnapshot,
 } from "../types";
 import { Badge } from "./ui/Badge";
 import { Button } from "./ui/Button";
@@ -35,18 +35,18 @@ export function DashboardPanel({
   templatePending,
   onOverviewChange,
   onApplyTemplate,
-  onExportPlan
+  onExportPlan,
 }: DashboardPanelProps) {
   const ref = useStaggeredMotion<HTMLDivElement>([
     overview.templateId,
     alerts.length,
-    progress.overall
+    progress.overall,
   ]);
   const progressItems = [
     { label: "Builder", value: progress.stage },
     { label: "Checklist", value: progress.checklist },
     { label: "Run sheet", value: progress.timeline },
-    { label: "Fallbacks", value: progress.risks }
+    { label: "Fallbacks", value: progress.risks },
   ];
 
   return (
@@ -70,8 +70,8 @@ export function DashboardPanel({
             {overview.name || "Your Event Night"}
           </h1>
           <p className="mt-3 max-w-2xl text-sm text-stone md:text-base">
-            A calm, local-first planner for one successful night. Clear structure
-            up front, simple control when the room goes live.
+            A calm, local-first planner for one successful night. Clear
+            structure up front, simple control when the room goes live.
           </p>
         </div>
         <div className="grid gap-4" data-animate-item>
@@ -108,66 +108,73 @@ export function DashboardPanel({
           </div>
           <div className="grid gap-5 md:grid-cols-2">
             <label className="field-label">
-            Event name
-            <input
-              type="text"
-              value={overview.name}
-              onChange={(event) => onOverviewChange("name", event.target.value)}
-              placeholder="Quarterly community mixer"
-            />
-          </label>
-          <label className="field-label">
-            Event date
-            <input
-              type="date"
-              value={overview.date}
-              onChange={(event) => onOverviewChange("date", event.target.value)}
-            />
-          </label>
-          <label className="field-label md:col-span-2">
-            Location
-            <input
-              type="text"
-              value={overview.location}
-              onChange={(event) =>
-                onOverviewChange("location", event.target.value)
-              }
-              placeholder="Venue name and area"
-            />
-          </label>
-          <label className="field-label">
-            Capacity
-            <input
-              type="number"
-              min="0"
-              value={overview.capacity}
-              onChange={(event) =>
-                onOverviewChange("capacity", Number(event.target.value) || 0)
-              }
-            />
-          </label>
-          <label className="field-label">
-            Budget cap
-            <input
-              type="number"
-              min="0"
-              value={overview.budgetLimit}
-              onChange={(event) =>
-                onOverviewChange("budgetLimit", Number(event.target.value) || 0)
-              }
-            />
-          </label>
-          <label className="field-label md:col-span-2">
-            Host / lead
-            <input
-              type="text"
-              value={overview.hostName}
-              onChange={(event) =>
-                onOverviewChange("hostName", event.target.value)
-              }
-              placeholder="Who is holding the night together?"
-            />
-          </label>
+              Event name
+              <input
+                type="text"
+                value={overview.name}
+                onChange={(event) =>
+                  onOverviewChange("name", event.target.value)
+                }
+                placeholder="Quarterly community mixer"
+              />
+            </label>
+            <label className="field-label">
+              Event date
+              <input
+                type="date"
+                value={overview.date}
+                onChange={(event) =>
+                  onOverviewChange("date", event.target.value)
+                }
+              />
+            </label>
+            <label className="field-label md:col-span-2">
+              Location
+              <input
+                type="text"
+                value={overview.location}
+                onChange={(event) =>
+                  onOverviewChange("location", event.target.value)
+                }
+                placeholder="Venue name and area"
+              />
+            </label>
+            <label className="field-label">
+              Capacity
+              <input
+                type="number"
+                min="0"
+                value={overview.capacity}
+                onChange={(event) =>
+                  onOverviewChange("capacity", Number(event.target.value) || 0)
+                }
+              />
+            </label>
+            <label className="field-label">
+              Budget cap
+              <input
+                type="number"
+                min="0"
+                value={overview.budgetLimit}
+                onChange={(event) =>
+                  onOverviewChange(
+                    "budgetLimit",
+                    Number(event.target.value) || 0,
+                  )
+                }
+              />
+            </label>
+            <label className="field-label md:col-span-2">
+              Host / lead
+              <input
+                type="text"
+                value={overview.hostName}
+                onChange={(event) =>
+                  onOverviewChange("hostName", event.target.value)
+                }
+                placeholder="Who is holding the night together?"
+              />
+            </label>
           </div>
         </div>
 
@@ -177,7 +184,7 @@ export function DashboardPanel({
             <p className="mt-2 text-base text-ink">{recommendedNextStep}</p>
           </div>
 
-          <div className="panel-muted grid gap-5 p-6">
+          <div className="panel-muted grid gap-5 p-5">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="eyebrow">Readiness breakdown</p>
@@ -188,7 +195,9 @@ export function DashboardPanel({
             {progressItems.map((item) => (
               <div key={item.label} className="grid gap-2">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-sm font-medium text-ink">{item.label}</span>
+                  <span className="text-sm font-medium text-ink">
+                    {item.label}
+                  </span>
                   <strong className="text-sm text-stone">{item.value}%</strong>
                 </div>
                 <ProgressBar value={item.value} />
@@ -197,7 +206,7 @@ export function DashboardPanel({
           </div>
         </div>
       </div>
-
+      <hr className="border-red-500" />
       <div className="grid gap-5">
         <div className="flex items-center justify-between gap-3">
           <div>
@@ -238,53 +247,6 @@ export function DashboardPanel({
               <p className="text-sm text-stone">{alert.detail}</p>
             </article>
           ))}
-        </div>
-      </div>
-
-      <div className="grid gap-5">
-        <div className="flex items-center justify-between gap-3">
-          <div>
-            <p className="eyebrow">Quick start templates</p>
-            <h3 className="text-2xl">Start with a structure that fits</h3>
-          </div>
-          <span className="support-copy">
-            Useful when you need momentum more than a blank canvas
-          </span>
-        </div>
-        <div className="grid gap-4 xl:grid-cols-3">
-        {templates.map((template) => {
-          const active = template.id === overview.templateId;
-
-          return (
-            <article
-              key={template.id}
-              data-animate-item
-              className={`rounded-[26px] border p-5 transition ${
-                active
-                  ? "border-ember/25 bg-ember/10 shadow-float"
-                  : "border-ink/10 bg-white/70"
-              }`}
-            >
-              <div>
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-xl">{template.name}</h3>
-                  {active ? <Badge tone="accent">Active</Badge> : null}
-                </div>
-                <p className="mt-3 text-sm text-ink">{template.description}</p>
-                <p className="mt-2 text-sm text-stone">{template.focus}</p>
-              </div>
-              <Button
-                variant={active ? "secondary" : "ghost"}
-                onClick={() => onApplyTemplate(template.id)}
-                type="button"
-                disabled={templatePending}
-                className="justify-self-start"
-              >
-                {templatePending && active ? "Refreshing..." : "Use template"}
-              </Button>
-            </article>
-          );
-        })}
         </div>
       </div>
     </SectionCard>

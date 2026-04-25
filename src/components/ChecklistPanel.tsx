@@ -70,7 +70,7 @@ export function ChecklistPanel({
         </div>
       </div>
 
-      <div className="grid gap-3 md:grid-cols-[minmax(0,1.2fr)_minmax(120px,0.55fr)_minmax(120px,0.55fr)_auto]">
+      <div className="flex flex-col gap-3">
         <input
           type="text"
           value={title}

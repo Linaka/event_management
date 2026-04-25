@@ -30,7 +30,6 @@ export function SectionCard({
     >
       <header className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
         <div>
-          <p className="eyebrow">Focus Area</p>
           <h2 className="text-[1.55rem] leading-tight md:text-[1.7rem]">{title}</h2>
           {subtitle ? (
             <p className="mt-2 max-w-3xl text-sm text-stone md:text-[0.95rem]">

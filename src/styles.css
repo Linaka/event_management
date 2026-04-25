@@ -14,15 +14,31 @@
   body {
     @apply min-w-[320px] bg-shell font-sans text-ink antialiased transition-colors duration-300 dark:bg-[#080808] dark:text-slate-100;
     background-image:
-      radial-gradient(circle at top left, rgba(186, 106, 63, 0.12), transparent 24%),
-      radial-gradient(circle at 85% 12%, rgba(47, 113, 91, 0.12), transparent 20%),
+      radial-gradient(
+        circle at top left,
+        rgba(186, 106, 63, 0.12),
+        transparent 24%
+      ),
+      radial-gradient(
+        circle at 85% 12%,
+        rgba(47, 113, 91, 0.12),
+        transparent 20%
+      ),
       linear-gradient(180deg, #f7f0e6 0%, #efe6d8 100%);
   }
 
   .dark body {
     background-image:
-      radial-gradient(circle at top left, rgba(255, 255, 255, 0.06), transparent 22%),
-      radial-gradient(circle at 80% 10%, rgba(186, 106, 63, 0.08), transparent 20%),
+      radial-gradient(
+        circle at top left,
+        rgba(255, 255, 255, 0.06),
+        transparent 22%
+      ),
+      radial-gradient(
+        circle at 80% 10%,
+        rgba(186, 106, 63, 0.08),
+        transparent 20%
+      ),
       linear-gradient(180deg, #0a0a0a 0%, #121212 100%);
   }
 
@@ -59,6 +75,10 @@
 @layer components {
   .panel-shell {
     @apply rounded-[30px] border border-white/70 bg-white/80 shadow-panel backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.06];
+  }
+
+  .panel-header {
+    @apply border border-white/70 bg-white/80 shadow-panel backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.06];
   }
 
   .panel-muted {

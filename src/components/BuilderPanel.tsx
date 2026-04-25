@@ -53,7 +53,7 @@ export function BuilderPanel({
       className="builder-panel"
     >
       <div
-        className="grid gap-3 lg:grid-cols-5"
+        className="grid gap-3 lg:grid-cols-3"
         role="tablist"
         aria-label="Event builder stages"
       >

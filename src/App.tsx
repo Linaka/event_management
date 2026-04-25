@@ -15,7 +15,7 @@ import {
   buildPlanFromTemplate,
   defaultTemplateId,
   eventTemplates,
-  stageDefinitions
+  stageDefinitions,
 } from "./data/templates";
 import {
   addMinutes,
@@ -35,7 +35,7 @@ import {
   reorderTimeline,
   shiftTimelineFrom,
   sortTimeline,
-  storageKey
+  storageKey,
 } from "./lib/eventMath";
 import type {
   BudgetCategory,
@@ -47,7 +47,7 @@ import type {
   Priority,
   RiskItem,
   StageKey,
-  TimelineItem
+  TimelineItem,
 } from "./types";
 
 type AppMode = "plan" | "live";
@@ -92,7 +92,9 @@ function loadThemePreference(): ThemeMode {
 function App() {
   const [plan, setPlan] = useState<EventPlan>(() => loadSavedPlan());
   const [activeStage, setActiveStage] = useState<StageKey>("concept");
-  const [checklistFilter, setChecklistFilter] = useState<"all" | Priority>("all");
+  const [checklistFilter, setChecklistFilter] = useState<"all" | Priority>(
+    "all",
+  );
   const [supportView, setSupportView] = useState<SupportView>("checklist");
   const [mode, setMode] = useState<AppMode>("plan");
   const [theme, setTheme] = useState<ThemeMode>(() => loadThemePreference());
@@ -126,18 +128,21 @@ function App() {
       const next = updater(current);
       return {
         ...next,
-        lastUpdated: new Date().toISOString()
+        lastUpdated: new Date().toISOString(),
       };
     });
   }
 
-  function handleOverviewChange(key: keyof EventOverview, value: string | number) {
+  function handleOverviewChange(
+    key: keyof EventOverview,
+    value: string | number,
+  ) {
     updatePlan((current) => ({
       ...current,
       overview: {
         ...current.overview,
-        [key]: value
-      } as EventOverview
+        [key]: value,
+      } as EventOverview,
     }));
   }
 
@@ -150,13 +155,17 @@ function App() {
           location: current.overview.location,
           hostName: current.overview.hostName,
           capacity: current.overview.capacity,
-          budgetLimit: current.overview.budgetLimit
-        })
+          budgetLimit: current.overview.budgetLimit,
+        }),
       );
     });
   }
 
-  function handleStageAnswer(stage: StageKey, promptKey: string, value: string) {
+  function handleStageAnswer(
+    stage: StageKey,
+    promptKey: string,
+    value: string,
+  ) {
     updatePlan((current) => ({
       ...current,
       stages: {
@@ -165,10 +174,10 @@ function App() {
           ...current.stages[stage],
           answers: {
             ...current.stages[stage].answers,
-            [promptKey]: value
-          }
-        }
-      }
+            [promptKey]: value,
+          },
+        },
+      },
     }));
   }
 
@@ -179,9 +188,9 @@ function App() {
         ...current.stages,
         [stage]: {
           ...current.stages[stage],
-          confidenceNote: value
-        }
-      }
+          confidenceNote: value,
+        },
+      },
     }));
   }
 
@@ -192,16 +201,16 @@ function App() {
         ...current.stages,
         [stage]: {
           ...current.stages[stage],
-          complete: !current.stages[stage].complete
-        }
-      }
+          complete: !current.stages[stage].complete,
+        },
+      },
     }));
   }
 
   function handleAddChecklistItem(
     title: string,
     stage: StageKey,
-    priority: Priority
+    priority: Priority,
   ) {
     updatePlan((current) => ({
       ...current,
@@ -213,29 +222,31 @@ function App() {
           stage,
           priority,
           completed: false,
-          notes: ""
-        }
-      ]
+          notes: "",
+        },
+      ],
     }));
   }
 
   function handleUpdateChecklistItem(
     itemId: string,
     field: keyof ChecklistItem,
-    value: string | boolean
+    value: string | boolean,
   ) {
     updatePlan((current) => ({
       ...current,
       checklist: current.checklist.map((item) =>
-        item.id === itemId ? ({ ...item, [field]: value } as ChecklistItem) : item
-      )
+        item.id === itemId
+          ? ({ ...item, [field]: value } as ChecklistItem)
+          : item,
+      ),
     }));
   }
 
   function handleDeleteChecklistItem(itemId: string) {
     updatePlan((current) => ({
       ...current,
-      checklist: current.checklist.filter((item) => item.id !== itemId)
+      checklist: current.checklist.filter((item) => item.id !== itemId),
     }));
   }
 
@@ -243,7 +254,9 @@ function App() {
     updatePlan((current) => {
       const ordered = sortTimeline(current.timeline);
       const last = ordered[ordered.length - 1];
-      const startTime = last ? addMinutes(last.startTime, last.duration) : "18:00";
+      const startTime = last
+        ? addMinutes(last.startTime, last.duration)
+        : "18:00";
 
       return {
         ...current,
@@ -256,10 +269,11 @@ function App() {
             duration: 15,
             owner: "",
             notes: "",
-            fallback: "Trim this segment by 5 minutes and keep the core moment intact.",
-            completed: false
-          }
-        ]
+            fallback:
+              "Trim this segment by 5 minutes and keep the core moment intact.",
+            completed: false,
+          },
+        ],
       };
     });
   }
@@ -267,34 +281,36 @@ function App() {
   function handleUpdateTimelineItem(
     itemId: string,
     field: keyof TimelineItem,
-    value: string | number | boolean
+    value: string | number | boolean,
   ) {
     updatePlan((current) => ({
       ...current,
       timeline: current.timeline.map((item) =>
-        item.id === itemId ? ({ ...item, [field]: value } as TimelineItem) : item
-      )
+        item.id === itemId
+          ? ({ ...item, [field]: value } as TimelineItem)
+          : item,
+      ),
     }));
   }
 
   function handleDeleteTimelineItem(itemId: string) {
     updatePlan((current) => ({
       ...current,
-      timeline: current.timeline.filter((item) => item.id !== itemId)
+      timeline: current.timeline.filter((item) => item.id !== itemId),
     }));
   }
 
   function handleAutoFlowTimeline() {
     updatePlan((current) => ({
       ...current,
-      timeline: flowTimeline(sortTimeline(current.timeline))
+      timeline: flowTimeline(sortTimeline(current.timeline)),
     }));
   }
 
   function handleReorderTimeline(draggedId: string, targetId: string) {
     updatePlan((current) => ({
       ...current,
-      timeline: reorderTimeline(current.timeline, draggedId, targetId)
+      timeline: reorderTimeline(current.timeline, draggedId, targetId),
     }));
   }
 
@@ -309,22 +325,22 @@ function App() {
           impact: "",
           fallback: "",
           owner: "",
-          resolved: false
-        }
-      ]
+          resolved: false,
+        },
+      ],
     }));
   }
 
   function handleUpdateRisk(
     itemId: string,
     field: keyof RiskItem,
-    value: string | boolean
+    value: string | boolean,
   ) {
     updatePlan((current) => ({
       ...current,
       risks: current.risks.map((item) =>
-        item.id === itemId ? ({ ...item, [field]: value } as RiskItem) : item
-      )
+        item.id === itemId ? ({ ...item, [field]: value } as RiskItem) : item,
+      ),
     }));
   }
 
@@ -338,36 +354,36 @@ function App() {
           name,
           status: "invited",
           partySize,
-          notes: ""
-        }
-      ]
+          notes: "",
+        },
+      ],
     }));
   }
 
   function handleUpdateGuest(
     guestId: string,
     field: keyof Guest,
-    value: string | number
+    value: string | number,
   ) {
     updatePlan((current) => ({
       ...current,
       guests: current.guests.map((guest) =>
-        guest.id === guestId ? ({ ...guest, [field]: value } as Guest) : guest
-      )
+        guest.id === guestId ? ({ ...guest, [field]: value } as Guest) : guest,
+      ),
     }));
   }
 
   function handleDeleteGuest(guestId: string) {
     updatePlan((current) => ({
       ...current,
-      guests: current.guests.filter((guest) => guest.id !== guestId)
+      guests: current.guests.filter((guest) => guest.id !== guestId),
     }));
   }
 
   function handleAddBudgetItem(
     label: string,
     category: BudgetCategory,
-    estimated: number
+    estimated: number,
   ) {
     updatePlan((current) => ({
       ...current,
@@ -379,29 +395,29 @@ function App() {
           category,
           estimated,
           actual: 0,
-          paid: false
-        }
-      ]
+          paid: false,
+        },
+      ],
     }));
   }
 
   function handleUpdateBudgetItem(
     itemId: string,
     field: keyof BudgetItem,
-    value: string | number | boolean
+    value: string | number | boolean,
   ) {
     updatePlan((current) => ({
       ...current,
       budget: current.budget.map((item) =>
-        item.id === itemId ? ({ ...item, [field]: value } as BudgetItem) : item
-      )
+        item.id === itemId ? ({ ...item, [field]: value } as BudgetItem) : item,
+      ),
     }));
   }
 
   function handleDeleteBudgetItem(itemId: string) {
     updatePlan((current) => ({
       ...current,
-      budget: current.budget.filter((item) => item.id !== itemId)
+      budget: current.budget.filter((item) => item.id !== itemId),
     }));
   }
 
@@ -412,7 +428,7 @@ function App() {
   function handleDelayNext(itemId: string, minutes: number) {
     updatePlan((current) => ({
       ...current,
-      timeline: shiftTimelineFrom(current.timeline, itemId, minutes)
+      timeline: shiftTimelineFrom(current.timeline, itemId, minutes),
     }));
   }
 
@@ -423,7 +439,7 @@ function App() {
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-|-$/g, "") || "event-night";
     const blob = new Blob([JSON.stringify(plan, null, 2)], {
-      type: "application/json"
+      type: "application/json",
     });
     const url = window.URL.createObjectURL(blob);
     const anchor = document.createElement("a");
@@ -442,10 +458,10 @@ function App() {
   const recommendedNextStep = getRecommendedNextStep(plan, stageDefinitions);
   const countdown = formatCountdown(plan.overview.date);
   const openCriticalCount = plan.checklist.filter(
-    (item) => item.priority === "critical" && !item.completed
+    (item) => item.priority === "critical" && !item.completed,
   ).length;
   const openCriticalItems = plan.checklist.filter(
-    (item) => item.priority === "critical" && !item.completed
+    (item) => item.priority === "critical" && !item.completed,
   );
   const conflicts = getTimelineConflicts(plan.timeline);
   const guestSummary = getGuestSummary(plan);
@@ -458,7 +474,7 @@ function App() {
     checklist: plan.checklist.filter((item) => !item.completed).length,
     risks: plan.risks.filter((item) => !item.fallback.trim()).length,
     guests: plan.guests.length,
-    budget: plan.budget.length
+    budget: plan.budget.length,
   };
 
   const supportPanel =
@@ -505,58 +521,28 @@ function App() {
           { href: "#overview", label: "Overview" },
           { href: "#builder", label: "Builder" },
           { href: "#timeline", label: "Run sheet" },
-          { href: "#support", label: "Support" }
+          { href: "#support", label: "Support" },
         ]
       : [
           { href: "#summary", label: "Summary" },
           { href: "#live-console", label: "Console" },
           { href: "#timeline", label: "Run sheet" },
-          { href: "#safeguards", label: "Safeguards" }
+          { href: "#safeguards", label: "Safeguards" },
         ];
 
   const scrollOffsetClass = "scroll-mt-32 md:scroll-mt-36";
 
   return (
-    <div className={`relative min-h-screen overflow-hidden ${theme === "dark" ? "dark" : ""}`}>
-      <div className="pointer-events-none fixed -right-16 -top-12 h-80 w-80 rounded-full bg-ember/15 blur-3xl dark:bg-white/10" />
-      <div className="pointer-events-none fixed -left-24 bottom-8 h-96 w-96 rounded-full bg-moss/15 blur-3xl dark:bg-amber-400/10" />
+    <div
+      className={`relative min-h-screen overflow-hidden ${theme === "dark" ? "dark" : ""}`}
+    >
+      <div className="pointer-events-none fixed -right-16 -top-12 h-80 w-80  bg-ember/15 blur-3xl dark:bg-white/10" />
+      <div className="pointer-events-none fixed -left-24 bottom-8 h-96 w-96  bg-moss/15 blur-3xl dark:bg-amber-400/10" />
 
-      <div className="fixed inset-x-0 top-0 z-50 print:hidden">
-        <div className="mx-auto w-full max-w-[1320px] px-4 pt-3 md:px-6 md:pt-4 lg:px-8">
-          <nav className="panel-shell px-4 py-3 md:px-5" aria-label="Primary">
+      <div className="fixed bg-slate-300 inset-x-0 top-0 z-50 print:hidden dark:bg-[#080808]">
+        <div className="mx-auto w-full">
+          <nav className="panel-header px-4 py-3 md:px-5" aria-label="Primary">
             <div className="flex flex-col gap-3">
-              <div className="flex items-center justify-between gap-3">
-                <a
-                  href="#summary"
-                  className="min-w-0 rounded-full border border-ink/10 bg-white/70 px-4 py-2 text-sm font-semibold text-ink transition hover:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ember/35 focus-visible:ring-offset-2 focus-visible:ring-offset-shell dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-100 dark:hover:bg-white/[0.12] dark:focus-visible:ring-amber-300/25 dark:focus-visible:ring-offset-[#080808]"
-                >
-                  Event Night Companion
-                </a>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    className="surface-button px-3 py-2 text-sm font-semibold text-ink dark:text-slate-100 lg:hidden"
-                    aria-expanded={mobileNavOpen}
-                    aria-controls="primary-nav-links"
-                    onClick={() => setMobileNavOpen((current) => !current)}
-                  >
-                    {mobileNavOpen ? "Hide sections" : "Sections"}
-                  </button>
-
-                  <Button
-                    variant="ghost"
-                    type="button"
-                    onClick={() =>
-                      setTheme((current) => (current === "dark" ? "light" : "dark"))
-                    }
-                    className="px-3 py-2"
-                  >
-                    {theme === "dark" ? "Light theme" : "Dark theme"}
-                  </Button>
-                </div>
-              </div>
-
               <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                 <div
                   className="rounded-full border border-ink/10 bg-white/70 p-1 dark:border-white/10 dark:bg-white/[0.06]"
@@ -580,6 +566,28 @@ function App() {
                         {view === "plan" ? "Plan" : "Live"}
                       </button>
                     ))}
+                    <button
+                      type="button"
+                      className="px-3 py-2 rounded-full text-sm font-semibold text-ink dark:text-slate-100 lg:hidden"
+                      aria-expanded={mobileNavOpen}
+                      aria-controls="primary-nav-links"
+                      onClick={() => setMobileNavOpen((current) => !current)}
+                    >
+                      {mobileNavOpen ? "Hide sections" : "Sections"}
+                    </button>
+
+                    <Button
+                      variant="ghost"
+                      type="button"
+                      onClick={() =>
+                        setTheme((current) =>
+                          current === "dark" ? "light" : "dark",
+                        )
+                      }
+                      className="px-3 py-2 rounded-full"
+                    >
+                      {theme === "dark" ? "Light theme" : "Dark theme"}
+                    </Button>
                   </div>
                 </div>
 
@@ -594,7 +602,7 @@ function App() {
                       key={link.href}
                       href={link.href}
                       onClick={() => setMobileNavOpen(false)}
-                      className="rounded-full border border-ink/10 bg-white/70 px-4 py-2 text-center text-sm font-medium text-stone transition hover:bg-white hover:text-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ember/35 focus-visible:ring-offset-2 focus-visible:ring-offset-shell dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300 dark:hover:bg-white/[0.12] dark:hover:text-slate-100 dark:focus-visible:ring-amber-300/25 dark:focus-visible:ring-offset-[#080808]"
+                      className="border border-ink/10 bg-white/70 px-4 py-2 text-center text-sm font-medium text-stone transition hover:bg-white hover:text-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ember/35 focus-visible:ring-offset-2 focus-visible:ring-offset-shell dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300 dark:hover:bg-white/[0.12] dark:hover:text-slate-100 dark:focus-visible:ring-amber-300/25 dark:focus-visible:ring-offset-[#080808]"
                     >
                       {link.label}
                     </a>
@@ -606,52 +614,7 @@ function App() {
         </div>
       </div>
 
-      <main className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1320px] flex-col gap-6 px-4 pb-5 pt-32 md:gap-8 md:px-6 md:pb-7 md:pt-32 lg:px-8 lg:pb-8 lg:pt-32">
-
-        <header
-          id="summary"
-          className={`panel-shell print:hidden p-6 md:p-7 lg:p-8 ${scrollOffsetClass}`}
-        >
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-3xl">
-              <p className="eyebrow">Event Night Companion</p>
-              <h1 className="text-3xl leading-tight md:text-5xl">
-                Calm support for one successful event night
-              </h1>
-              <p className="mt-3 text-sm text-stone dark:text-slate-300 md:text-base">
-                Built for first-time organisers who need structure, clarity, and
-                confidence from planning through live delivery.
-              </p>
-            </div>
-
-            <div className="flex flex-col items-start gap-3 md:items-end">
-              <p className="text-sm text-stone dark:text-slate-300">
-                Sticky navigation keeps the key sections within reach as you work.
-              </p>
-            </div>
-          </div>
-        </header>
-
-        <div className="grid gap-5 print:hidden xl:grid-cols-[minmax(0,1.15fr)_minmax(300px,0.85fr)]">
-          <div className="panel-muted p-6">
-            <p className="eyebrow">What to do now</p>
-            <p className="mt-2 text-base text-ink dark:text-slate-100">
-              {recommendedNextStep}
-            </p>
-          </div>
-          <div className="panel-muted flex flex-wrap items-center justify-between gap-4 p-6">
-            <div>
-              <p className="eyebrow">Saved locally</p>
-              <p className="text-sm text-stone dark:text-slate-300">
-                Last updated {new Date(plan.lastUpdated).toLocaleString("en-GB")}
-              </p>
-            </div>
-            <Button variant="ghost" onClick={handleExportPlan} type="button">
-              Export plan
-            </Button>
-          </div>
-        </div>
-
+      <main className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1170px] flex-col gap-6 px-4 pb-5 pt-32 md:gap-8 md:px-6 md:pb-7 md:pt-32 lg:px-8 lg:pb-8 lg:pt-32">
         {mode === "plan" ? (
           <>
             <div id="overview" className={scrollOffsetClass}>
@@ -746,7 +709,9 @@ function App() {
                       <div className="flex items-center justify-between gap-3">
                         <div>
                           <p className="eyebrow">Critical tasks</p>
-                          <h3 className="text-2xl">{openCriticalCount} still open</h3>
+                          <h3 className="text-2xl">
+                            {openCriticalCount} still open
+                          </h3>
                         </div>
                         <Badge
                           tone={openCriticalCount > 0 ? "warning" : "success"}
@@ -778,7 +743,11 @@ function App() {
                           <p className="eyebrow">Watch-outs</p>
                           <h3 className="text-2xl">Current alerts</h3>
                         </div>
-                        <Badge tone={alerts[0]?.tone === "danger" ? "danger" : "neutral"}>
+                        <Badge
+                          tone={
+                            alerts[0]?.tone === "danger" ? "danger" : "neutral"
+                          }
+                        >
                           {alerts.length}
                         </Badge>
                       </div>
