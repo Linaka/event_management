@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply min-w-[320px] bg-shell font-sans text-ink antialiased transition-colors duration-300 dark:bg-[#080808] dark:text-slate-100;
+    background-image:
+      radial-gradient(circle at top left, rgba(186, 106, 63, 0.12), transparent 24%),
+      radial-gradient(circle at 85% 12%, rgba(47, 113, 91, 0.12), transparent 20%),
+      linear-gradient(180deg, #f7f0e6 0%, #efe6d8 100%);
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(circle at top left, rgba(255, 255, 255, 0.06), transparent 22%),
+      radial-gradient(circle at 80% 10%, rgba(186, 106, 63, 0.08), transparent 20%),
+      linear-gradient(180deg, #0a0a0a 0%, #121212 100%);
+  }
+
+  ::selection {
+    @apply bg-ember/20 text-ink;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink dark:text-slate-50;
+  }
+
+  p {
+    @apply leading-6;
+  }
+
+  input,
+  textarea,
+  select {
+    @apply w-full rounded-3xl border border-ink/10 bg-white/85 px-4 py-3 text-sm text-ink shadow-sm outline-none transition duration-200 placeholder:text-stone/70 focus:border-ember/80 focus:ring-4 focus:ring-ember/25 dark:border-white/10 dark:bg-white/5 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-amber-300/70 dark:focus:ring-amber-300/20;
+  }
+
+  textarea {
+    @apply min-h-[108px] resize-y;
+  }
+
+  input[type="checkbox"] {
+    @apply h-4 w-4 rounded border-ink/30 text-ember focus:ring-2 focus:ring-ember/35 dark:border-white/20 dark:bg-white/5 dark:focus:ring-amber-300/25;
+  }
+}
+
+@layer components {
+  .panel-shell {
+    @apply rounded-[30px] border border-white/70 bg-white/80 shadow-panel backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.06];
+  }
+
+  .panel-muted {
+    @apply rounded-[26px] border border-ink/10 bg-white/60 dark:border-white/10 dark:bg-white/[0.04];
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.24em] text-stone/90 dark:text-slate-400;
+  }
+
+  .field-label {
+    @apply flex flex-col gap-2 text-sm font-semibold text-ink dark:text-slate-100;
+  }
+
+  .support-copy {
+    @apply text-sm text-stone dark:text-slate-400;
+  }
+
+  .surface-button {
+    @apply rounded-full border border-ink/10 bg-white/70 transition hover:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ember/35 focus-visible:ring-offset-2 focus-visible:ring-offset-shell dark:border-white/10 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] dark:focus-visible:ring-amber-300/25 dark:focus-visible:ring-offset-[#080808];
+  }
+}
+
+@layer utilities {
+  .text-amber-700 {
+    color: rgb(146 64 14 / 1) !important;
+  }
+
+  .dark .text-ink {
+    color: rgb(248 250 252 / 1) !important;
+  }
+
+  .dark .text-stone {
+    color: rgb(203 213 225 / 1) !important;
+  }
+
+  .dark .text-red-700 {
+    color: rgb(254 202 202 / 1) !important;
+  }
+
+  .dark .text-amber-700 {
+    color: rgb(253 230 138 / 1) !important;
+  }
+
+  .dark .text-moss {
+    color: rgb(187 247 208 / 1) !important;
+  }
+
+  .dark .bg-white\/80,
+  .dark .bg-white\/70,
+  .dark .bg-white\/65,
+  .dark .bg-white\/60,
+  .dark .bg-white\/55,
+  .dark .bg-white\/45,
+  .dark .bg-white {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+  }
+
+  .dark .bg-mist {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+  }
+
+  .dark .bg-ember\/10 {
+    background-color: rgba(186, 106, 63, 0.16) !important;
+  }
+
+  .dark .bg-amberSoft {
+    background-color: rgba(245, 158, 11, 0.12) !important;
+  }
+
+  .dark .bg-blushSoft {
+    background-color: rgba(248, 113, 113, 0.12) !important;
+  }
+
+  .dark .bg-mossSoft {
+    background-color: rgba(16, 185, 129, 0.12) !important;
+  }
+
+  .dark .border-ink\/10 {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  .dark .hover\:bg-white:hover {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .dashboard-panel,
+  .builder-panel,
+  .live-panel,
+  .support-hub {
+    display: none !important;
+  }
+}
